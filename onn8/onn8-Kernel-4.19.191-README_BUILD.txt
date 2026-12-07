@@ -1,0 +1,59 @@
+product:
+T302AA (Tinno, MediaTek MT6768, Android 12 / SP1A)
+
+kernel version:
+4.19.191
+
+baseline:
+kernel-4.19 git branch tinno/T302AA_T_VENDOR_DCC_V2.1
+HEAD commit cb862a5bdba4d50eeb4f4162445cfe3ca46cd170
+(full git history available in the companion kernel-4.19.git.bundle)
+
+package layout (AOSP-relative paths, self-contained):
+kernel source:      kernel-4.19/            (Linux 4.19.191 complete tree,
+                                             incl. all in-tree MediaTek and
+                                             Tinno board drivers such as
+                                             drivers/misc/aw9610x, gh621x,
+                                             drivers/power/supply/mediatek/*;
+                                             all files SPDX GPL-2.0 or
+                                             kernel-compatible licenses)
+kernel configuration: kernel-4.19/arch/arm64/configs/t302aa_defconfig
+                    (userdebug variant: t302aa_debug_defconfig)
+build config:       kernel-4.19/build.config.mtk.aarch64, kenv.mk, Android.mk
+build script:       build_kernel.sh
+build tools (Linux x86_64 host only; Windows/macOS not supported):
+                    prebuilts/clang/host/linux-x86/clang-r383902/
+                        Clang/LLVM 11.0.1 (AOSP r383902), the compiler used
+                        for the shipping kernel build (LLVM=1 LLVM_IAS=1)
+                        pruned to kernel-relevant parts: bin/, lib64/
+                        (incl. clang resource headers & compiler-rt),
+                        libexec/, share/, licenses
+                    prebuilts/gas/linux-x86/
+                        GNU as/ld compat tools (GPL-3, COPYING3 included)
+                    prebuilts/build-tools/linux-x86/
+                        AOSP host tools (make, kati, acp, ...)
+
+build:
+1. Copy T302AA-Kernel-4.19.191.tar.gz to an empty work directory on
+   Ubuntu 18.04/20.04 x86_64.
+2. Extract (contents go into the current directory; no top-level folder):
+   cd <work-dir>
+   tar -zxvf T302AA-Kernel-4.19.191.tar.gz
+3. Build:
+   ./build_kernel.sh
+   userdebug configuration:
+   DEFCONFIG=t302aa_debug_defconfig ./build_kernel.sh
+
+build output:
+out/arch/arm64/boot/Image.gz        (kernel)
+out/arch/arm64/boot/dts/mediatek/*.dtb
+out/*.ko                            (loadable modules, all built from
+                                     this tree)
+
+license notes:
+The kernel tree is GPLv2 (see kernel-4.19/COPYING); individual files carry
+SPDX identifiers. The bundled prebuilt toolchains are unmodified AOSP
+public prebuilts (Apache-2.0 w/ LLVM exception, GPL-3 binutils, mixed
+AOSP build-tools licenses); they are included solely to reproduce the
+shipping compiler version and are not part of the kernel's "complete
+corresponding source" obligation.
